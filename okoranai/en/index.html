@@ -108,6 +108,15 @@
   .disclosure{font-size:.83rem;color:var(--muted);line-height:1.7;max-width:750px;margin:14px auto 0}
   .under-video{display:inline-block;color:var(--accent);padding:10px 8px;margin-top:12px;text-underline-offset:4px}
   @media (max-width:640px){.screening{padding:28px 12px 24px}.feature-player{border-radius:8px}}
+
+  /* v38 portrait tablet: the film should be discoverable below the cinematic cover. */
+  @media (orientation: portrait) and (min-height: 750px) and (max-width: 1100px){
+    .hero-bg{min-height:min(66svh,740px);padding:18px clamp(16px,3vw,28px) 22px}
+    .hero-video{object-position:60% 38%}
+    .hero-inner{max-width:720px}
+    .hook .scroll{display:inline-block;padding:8px 22px;border:1px solid var(--accent);border-radius:999px;background:rgba(11,18,32,.88);text-decoration:none}
+    .screening{padding-top:28px}
+  }
 </style>
 </head>
 <body>
