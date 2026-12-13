@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「起こらないかもしれない」 | LUMINA-30</title>
+<meta name="description" content="「起こらないかもしれない」は、安全の証明ではない。不確実性を、検証を省く理由にすり替えていないか。">
+<meta property="og:title" content="「起こらないかもしれない」">
+<meta property="og:description" content="It Might Never Happen. — Uncertainty is not proof of safety.">
+<meta property="og:image" content="https://lumina-30.github.io/lumina-30-overview/okoranai/images/doors-ogp.jpg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lumina-30.github.io/lumina-30-overview/okoranai/">
+<link rel="canonical" href="https://lumina-30.github.io/lumina-30-overview/okoranai/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#0b1220; --panel:#101a2e; --text:#eaf4ff; --muted:#a9bdd6;
+    --accent:#7cc4ff; --line:#22334f; --gold:#e8c37a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+    line-height:1.9; font-size:17px;
+  }
+  .hero-bg{
+    min-height:100svh;
+    background:
+      linear-gradient(rgba(11,18,32,.18), rgba(11,18,32,.45) 55%, var(--bg) 98%),
+      url(images/doors.jpg) center 38%/cover no-repeat;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:22px 20px 34px;
+  }
+  .kicker{
+    font-size:.85rem; letter-spacing:.14em; color:var(--text);
+    text-shadow:0 1px 8px rgba(0,0,0,.8); font-weight:700;
+  }
+  .hero-inner{max-width:760px; margin:0 auto; width:100%}
+  h1{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+    font-size:2.2rem; line-height:1.4; margin:0 0 4px; font-weight:700;
+    text-shadow:0 2px 14px rgba(0,0,0,.85);
+  }
+  .subtitle{
+    color:var(--text); font-size:1rem; margin:0 0 22px; letter-spacing:.02em;
+    text-shadow:0 1px 10px rgba(0,0,0,.85);
+  }
+  .hook{
+    background:rgba(11,18,32,.72); border:1px solid rgba(124,196,255,.25);
+    border-radius:12px; padding:18px 20px; text-align:center;
+    backdrop-filter:blur(3px);
+  }
+  .hook p{margin:0 0 .5em}
+  .hook .scroll{
+    display:inline-block; margin-top:10px; color:var(--accent);
+    text-decoration:none; font-weight:700; border-bottom:1px solid var(--accent);
+    padding-bottom:2px;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:8px 20px 64px}
+  p{margin:0 0 1.1em}
+  strong{color:#fff}
+  .q{
+    border-left:3px solid var(--accent); background:var(--panel);
+    padding:14px 18px; margin:24px 0; border-radius:0 8px 8px 0;
+  }
+  .q p{margin:0 0 .4em}
+  .q p:last-child{margin:0}
+  .cta{
+    display:block; text-align:center; margin:36px 0 8px;
+    padding:16px 20px; border:1px solid var(--accent); border-radius:10px;
+    color:var(--accent); text-decoration:none; font-weight:700; font-size:1.05rem;
+    background:rgba(124,196,255,.06);
+  }
+  .cta:hover{background:rgba(124,196,255,.14)}
+  .nav{margin-top:48px; padding-top:20px; border-top:1px solid var(--line); font-size:.92rem}
+  .nav a{color:var(--accent); text-decoration:none; margin-right:18px}
+  .nav a:hover{text-decoration:underline}
+  .sig{color:var(--muted); font-size:.92rem; margin-top:28px}
+
+  @media (max-width:640px){
+    .hero-bg{background-position:65% 38%}
+  }
+
+  .hero-bg{position:relative; overflow:hidden}
+  .hero-video{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; object-position:center 38%;
+  }
+  .hero-shade{
+    position:absolute; inset:0;
+    background:linear-gradient(rgba(11,18,32,.18), rgba(11,18,32,.45) 55%, var(--bg) 98%);
+  }
+  .hero-bg .kicker, .hero-bg .hero-inner{position:relative; z-index:1}
+  @media (max-width:640px){
+    .hero-video{object-position:65% 38%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-video{display:none}
+  }
+
+  /* Original sound-on feature: manual playback and responsive screen. */
+  .screening{max-width:880px;margin:0 auto;padding:42px 20px 36px;text-align:center}
+  .screening h2{font-size:clamp(1.2rem,4vw,1.7rem);line-height:1.5;margin:0 0 10px}
+  .sound-tip{margin:0 0 14px;color:#dceeff;font-weight:700}
+  .feature-player{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#02050b;
+    border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.3)}
+  .disclosure{font-size:.83rem;color:var(--muted);line-height:1.7;max-width:750px;margin:14px auto 0}
+  .under-video{display:inline-block;color:var(--accent);padding:10px 8px;margin-top:12px;text-underline-offset:4px}
+  @media (max-width:640px){.screening{padding:28px 12px 24px}.feature-player{border-radius:8px}}
+</style>
+</head>
+<body>
+<header class="hero-bg">
+  <video class="hero-video" autoplay muted loop playsinline poster="images/doors.jpg"><source src="images/doors-loop.mp4" type="video/mp4"></video>
+  <div class="hero-shade"></div>
+  <div class="kicker">LUMINA-30 ・ 未来についての問い</div>
+  <div class="hero-inner">
+    <h1>「起こらないかもしれない」</h1>
+    <p class="subtitle">It Might Never Happen.</p>
+    <div class="hook">
+      <p>その言葉は、正しいかもしれない。</p>
+      <p><strong>しかし、残る1回が取り返しのつかない結果をもたらしたら？</strong></p>
+      <a class="scroll" href="#watch">動画を見る ↓</a>
+    </div>
+  </div>
+</header>
+<section class="screening" id="watch" aria-labelledby="film-title">
+  <h2 id="film-title">「起こらないかもしれない」 — 動画</h2>
+  <p class="sound-tip">🎧 音声ありでの視聴をおすすめします。</p>
+  <video class="feature-player" controls playsinline preload="metadata" poster="images/doors.jpg" aria-label="LUMINA-30「起こらないかもしれない」日本語版、字幕入り短編映像">
+    <source src="video/okoranai-risk-A-final-ja.mp4" type="video/mp4">
+    <p><a href="video/okoranai-risk-A-final-ja.mp4">動画を再生できない場合は、こちらからMP4を開いてください。</a></p>
+  </video>
+  <p class="disclosure">※この動画は実際の事故記録ではなく、将来のAIリスクを考えるための表現です。映像と火の効果音の制作に生成AIを使用しています。音声なしでも字幕で内容を追えます。</p>
+  <a class="under-video" href="#read">説明を読む ↓</a>
+</section>
+
+<div class="wrap" id="read">
+  <p>「起こらないかもしれない」</p>
+  <p>その言葉は正しいかもしれない。</p>
+  <p>仮に、100回のうち99回、正しかったとしても。</p>
+  <p>しかし、残る1回が取り返しのつかない結果をもたらしたなら、99回の正しさは、その1回を救ってくれない。</p>
+
+  <p><strong>問題は、その言葉が間違いであることではない。</strong></p>
+  <p><strong>「起こらないかもしれない」を、「だから確かめなくてよい」「だから備えなくてよい」という判断にすり替えることだ。</strong></p>
+
+  <div class="q">
+    <p>重大で不可逆的な作用をAIに委ねる前に、人間の拒否が本当に間に合うのか。</p>
+    <p>停止したはずの作用が、別の経路で実行されないか。</p>
+    <p>その結果を、独立した証拠で確認できるか。</p>
+  </div>
+
+  <p><strong>「起こらないかもしれない」は、安全の証明ではない。</strong></p>
+
+  <a class="cta" href="main.html">実事件と検証の本編へ →</a>
+
+  <p class="sig">LUMINA-30 — Was human refusal authority effective before irreversible impact?</p>
+
+  <nav class="nav">
+    <a href="en/index.html">English</a>
+    <a href="https://lumina-30.github.io/Lumi30-Index/">🧭 Central Square（入口）</a>
+    <a href="https://lumina-30.github.io/lumina-30-overview/docs/EN_L30_REVERSIBLE_PROSPERITY_PATH.html">Reversible Prosperity Path（英語）</a>
+    <a href="https://lumina-30.github.io/lumina30-incident-review/">Incident Review</a>
+  </nav>
+</div>
+</body>
+</html>
